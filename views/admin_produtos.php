@@ -25,6 +25,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="container py-2">
+    <!-- Cabeçalho do painel + atalho para a vitrine -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1"><i class="bi bi-box-seam me-2 text-primary"></i>Gerenciamento de Produtos</h1>
@@ -34,7 +35,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 
     <div class="row g-4">
-        <!-- Formulário: Cadastro / Edição -->
+        <!-- Formulário unificado de Cadastro e Edição (alterna o modo via inputs ocultos "acao" e "id") -->
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3">
@@ -42,15 +43,19 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div class="card-body p-4">
                     <form id="form-produto" action="../actions/produto_crud.php" method="POST" data-validate="produto" novalidate>
+                        <!-- Campos ocultos de segurança (CSRF) e controle de ação (criar/editar) -->
                         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="acao" id="produto-acao" value="<?= $produtoEdicao ? 'editar' : 'criar' ?>">
                         <input type="hidden" name="id" id="produto-id" value="<?= $produtoEdicao ? (int) $produtoEdicao['id'] : '' ?>">
 
+                        <!-- Nome -->
                         <div class="mb-3">
                             <label for="produto-nome" class="form-label fw-semibold">Nome do Produto</label>
                             <input type="text" class="form-control" id="produto-nome" name="nome" maxlength="120" placeholder="Ex: Teclado Mecânico RGB" value="<?= e($produtoEdicao['nome'] ?? '') ?>" required>
                             <div class="invalid-feedback">Informe o nome do produto (até 120 caracteres).</div>
                         </div>
+
+                        <!-- Preço (data-mask="moeda" aplica formatação em R$ pelo JS) e Estoque -->
                         <div class="row g-2 mb-3">
                             <div class="col-7">
                                 <label for="produto-preco" class="form-label fw-semibold">Preço (R$)</label>
@@ -67,16 +72,22 @@ require_once __DIR__ . '/../includes/header.php';
                                 <div class="invalid-feedback">Estoque &ge; 0.</div>
                             </div>
                         </div>
+
+                        <!-- Caminho/URL da Imagem -->
                         <div class="mb-3">
                             <label for="produto-imagem" class="form-label fw-semibold">URL ou Caminho da Imagem</label>
                             <input type="text" class="form-control" id="produto-imagem" name="imagem_url" maxlength="255" placeholder="assets/img/produto-1.svg" value="<?= e($produtoEdicao['imagem_url'] ?? '') ?>">
                             <div class="form-text">Deixe em branco para usar a imagem padrão.</div>
                         </div>
+
+                        <!-- Descrição -->
                         <div class="mb-4">
                             <label for="produto-descricao" class="form-label fw-semibold">Descrição</label>
                             <textarea class="form-control" id="produto-descricao" name="descricao" rows="3" placeholder="Descreva o produto..." required><?= e($produtoEdicao['descricao'] ?? '') ?></textarea>
                             <div class="invalid-feedback">Informe uma descrição para o produto.</div>
                         </div>
+
+                        <!-- Botões de salvar e cancelar edição -->
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i><span id="btn-salvar-texto"><?= $produtoEdicao ? 'Salvar Alterações' : 'Cadastrar Produto' ?></span></button>
                             <button type="button" class="btn btn-outline-secondary <?= $produtoEdicao ? '' : 'd-none' ?>" id="btn-cancelar-edicao">Cancelar Edição</button>
@@ -86,7 +97,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
-        <!-- Tabela: Produtos Cadastrados -->
+        <!-- Tabela de listagem dos produtos cadastrados -->
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -118,6 +129,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <td class="ps-3 fw-semibold text-muted"><?= (int) $p['id'] ?></td>
                                         <td>
                                             <div class="d-flex align-items-center gap-3">
+                                                <!-- Miniatura com fallback (onerror) caso a imagem não carregue -->
                                                 <img src="<?= e($imgSrc) ?>" alt="<?= e($p['nome']) ?>" class="admin-thumb rounded-2" onerror="this.onerror=null;this.src='../assets/img/placeholder.svg';">
                                                 <div>
                                                     <div class="fw-semibold"><?= e($p['nome']) ?></div>
@@ -129,6 +141,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <td class="text-center">
                                             <span class="badge <?= $p['estoque'] > 0 ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' ?>"><?= (int) $p['estoque'] ?> un.</span>
                                         </td>
+                                        <!-- Botões de Editar (carrega dados no formulário via JS) e Excluir (abre modal de confirmação) -->
                                         <td class="text-end pe-3 text-nowrap">
                                             <button type="button" class="btn btn-sm btn-outline-primary me-1 btn-editar-produto"
                                                 data-id="<?= (int) $p['id'] ?>" data-nome="<?= e($p['nome']) ?>" data-descricao="<?= e($p['descricao']) ?>"
@@ -151,7 +164,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal: Confirmar Exclusão -->
+<!-- Modal de confirmação de exclusão (o script.js preenche o ID oculto e o nome do produto antes de abrir) -->
 <div class="modal fade" id="modalConfirmarExclusao" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">

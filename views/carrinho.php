@@ -7,6 +7,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="container py-2">
+    <!-- Cabeçalho da página + botão para voltar à vitrine -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1"><i class="bi bi-cart3 me-2 text-primary"></i>Seu Carrinho de Compras</h1>
@@ -15,7 +16,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="../index.php" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i>Continuar Comprando</a>
     </div>
 
-    <!-- Estado vazio (exibido pelo JS) -->
+    <!-- Estado vazio: começa oculto (d-none) e é exibido pelo script.js se o localStorage estiver vazio -->
     <div id="cart-empty-state" class="card border-0 shadow-sm p-5 text-center d-none">
         <i class="bi bi-cart-x text-muted fs-1 mb-3"></i>
         <h2 class="h5 fw-bold mb-2">Seu carrinho está vazio</h2>
@@ -23,8 +24,9 @@ require_once __DIR__ . '/../includes/header.php';
         <div><a href="../index.php" class="btn btn-primary"><i class="bi bi-grid-fill me-2"></i>Ir para a Vitrine</a></div>
     </div>
 
-    <!-- Tabela de itens + Resumo do Pedido -->
+    <!-- Conteúdo do carrinho: também começa oculto (d-none) e é exibido pelo script.js quando há itens -->
     <div id="cart-content" class="row g-4 d-none">
+        <!-- Tabela de itens do carrinho -->
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
                 <div class="table-responsive">
@@ -38,6 +40,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <th class="text-end pe-4">Ação</th>
                             </tr>
                         </thead>
+                        <!-- O tbody fica vazio no HTML pois o script.js gera cada linha dinamicamente -->
                         <tbody id="cart-items-body"></tbody>
                     </table>
                 </div>
@@ -48,6 +51,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
 
+        <!-- Card lateral com resumo financeiro e botão de checkout -->
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm cart-summary-card">
                 <div class="card-body p-4">
@@ -60,6 +64,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="fs-5 fw-bold">Total</span>
                         <span class="fs-4 fw-bold product-price" id="cart-total">R$ 0,00</span>
                     </div>
+                    <!-- Alerta de erro no checkout (ex.: falta de estoque), controlado pelo script.js -->
                     <div id="cart-checkout-error" class="alert alert-danger small d-none mb-3" role="alert"></div>
                     <button type="button" id="btn-finalizar-pedido" class="btn btn-accent btn-lg w-100"><i class="bi bi-bag-check-fill me-2"></i>Finalizar Pedido</button>
                 </div>
@@ -68,7 +73,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal de Confirmação de Pedido -->
+<!-- Modal de confirmação exibido pelo script.js após o back-end aprovar o pedido -->
 <div class="modal fade" id="modalPedidoFinalizado" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">

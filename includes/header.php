@@ -18,36 +18,50 @@ unset($_SESSION['flash']);
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Metadados básicos e título dinâmico da página -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?> | Mini-Loja</title>
+
+    <!-- Favicon (o parâmetro ?v= força o navegador a atualizar o cache quando o arquivo muda) -->
     <link rel="icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
     <link rel="shortcut icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
-    <!-- Bootstrap 5 + Ícones -->
+
+    <!-- Bootstrap 5 + Ícones (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- CSS customizado -->
+
+    <!-- CSS customizado do projeto (com controle de cache ?v=) -->
     <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css?v=<?= e($cssVer) ?>">
 </head>
+
+<!-- data-base-path e data-csrf-token expõem a URL base e o token de segurança para o script.js usar em requisições -->
 <body class="d-flex flex-column min-vh-100" data-base-path="<?= e($base) ?>" data-csrf-token="<?= e($_SESSION['csrf_token']) ?>">
 
+<!-- Barra de navegação fixa no topo (sticky-top) -->
 <header class="sticky-top">
     <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
         <div class="container">
+            <!-- Logo / link para a vitrine -->
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="<?= e($base) ?>index.php">
                 <span class="brand-icon d-inline-flex align-items-center justify-content-center"><i class="bi bi-bag-check-fill"></i></span>
                 Mini-Loja
             </a>
+
+            <!-- Botão hambúrguer para menu mobile -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
+            <!-- Links de navegação -->
             <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <!-- Menu principal à esquerda (Vitrine e Carrinho; #cart-badge é atualizado pelo JS) -->
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'vitrine' ? 'active' : '' ?>" href="<?= e($base) ?>index.php"><i class="bi bi-grid-fill me-1"></i>Vitrine</a></li>
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'carrinho' ? 'active' : '' ?>" href="<?= e($base) ?>views/carrinho.php"><i class="bi bi-cart3 me-1"></i>Carrinho <span id="cart-badge" class="badge rounded-pill bg-accent ms-1">0</span></a></li>
                 </ul>
 
+                <!-- Menu de conta à direita (muda conforme login e perfil admin) -->
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <?php if ($estaLogado): ?>
                         <?php if ($ehAdmin): ?>
@@ -66,7 +80,9 @@ unset($_SESSION['flash']);
     </nav>
 </header>
 
+<!-- Abertura do conteúdo principal (fechado no footer.php) -->
 <main class="flex-grow-1 py-4">
+    <!-- Alerta temporário (flash message) vindo da sessão PHP -->
     <?php if ($flash):
         $tipo = in_array($flash['type'] ?? '', ['success', 'danger', 'warning', 'info'], true) ? $flash['type'] : 'info';
     ?>
