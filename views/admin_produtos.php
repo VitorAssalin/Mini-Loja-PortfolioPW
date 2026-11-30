@@ -1,3 +1,4 @@
+
 <?php
 /** Painel Administrativo — CRUD de Produtos (apenas 'admin'). */
 
@@ -33,6 +34,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="../index.php" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye me-1"></i>Visualizar Vitrine</a>
     </div>
 
+    <!-- Grid responsivo: formulário ocupa 4 colunas e tabela ocupa 8 em telas grandes -->
     <div class="row g-4">
         <!-- Formulário: Cadastro / Edição -->
         <div class="col-lg-4">
@@ -41,6 +43,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h5 fw-bold mb-0" id="form-produto-titulo"><?= $produtoEdicao ? 'Editar Produto #' . (int) $produtoEdicao['id'] : 'Novo Produto' ?></h2>
                 </div>
                 <div class="card-body p-4">
+                    <!-- Formulário Bootstrap com campos estilizados e validação -->
                     <form id="form-produto" action="../actions/produto_crud.php" method="POST" data-validate="produto" novalidate>
                         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="acao" id="produto-acao" value="<?= $produtoEdicao ? 'editar' : 'criar' ?>">
@@ -91,12 +94,14 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                     <h2 class="h5 fw-bold mb-0">Produtos Cadastrados</h2>
+                    <!-- Badge mostra a quantidade total de produtos cadastrados -->
                     <span class="badge bg-primary rounded-pill"><?= count($produtos) ?> total</span>
                 </div>
 
                 <?php if (empty($produtos)): ?>
                     <div class="p-5 text-center text-muted"><i class="bi bi-inbox fs-1 d-block mb-2"></i>Nenhum produto cadastrado.</div>
                 <?php else: ?>
+                    <!-- Permite rolagem horizontal da tabela em telas menores -->
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
                             <thead class="table-light">
@@ -151,7 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal: Confirmar Exclusão -->
+<!-- Modal Bootstrap solicita confirmação antes de excluir um produto -->
 <div class="modal fade" id="modalConfirmarExclusao" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
