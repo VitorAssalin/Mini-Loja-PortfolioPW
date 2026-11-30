@@ -1,3 +1,4 @@
+
 <?php
 /** Carrinho de Compras Dinâmico (gerenciado em JavaScript com localStorage). */
 
@@ -15,7 +16,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="../index.php" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i>Continuar Comprando</a>
     </div>
 
-    <!-- Estado vazio (exibido pelo JS) -->
+    <!-- Mensagem exibida quando o carrinho está vazio -->
     <div id="cart-empty-state" class="card border-0 shadow-sm p-5 text-center d-none">
         <i class="bi bi-cart-x text-muted fs-1 mb-3"></i>
         <h2 class="h5 fw-bold mb-2">Seu carrinho está vazio</h2>
@@ -23,10 +24,11 @@ require_once __DIR__ . '/../includes/header.php';
         <div><a href="../index.php" class="btn btn-primary"><i class="bi bi-grid-fill me-2"></i>Ir para a Vitrine</a></div>
     </div>
 
-    <!-- Tabela de itens + Resumo do Pedido -->
+    <!-- Grid responsivo: tabela ocupa 8 colunas e resumo ocupa 4 em telas grandes -->
     <div id="cart-content" class="row g-4 d-none">
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
+                <!-- Permite rolagem horizontal da tabela em telas pequenas -->
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
@@ -60,6 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="fs-5 fw-bold">Total</span>
                         <span class="fs-4 fw-bold product-price" id="cart-total">R$ 0,00</span>
                     </div>
+                    <!-- Alert Bootstrap para exibir erros na finalização -->
                     <div id="cart-checkout-error" class="alert alert-danger small d-none mb-3" role="alert"></div>
                     <button type="button" id="btn-finalizar-pedido" class="btn btn-accent btn-lg w-100"><i class="bi bi-bag-check-fill me-2"></i>Finalizar Pedido</button>
                 </div>
@@ -68,7 +71,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal de Confirmação de Pedido -->
+<!-- Modal Bootstrap exibido após a confirmação do pedido -->
 <div class="modal fade" id="modalPedidoFinalizado" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
