@@ -1,3 +1,4 @@
+
 <?php
 /** Painel Administrativo — Gestão de Usuários e Perfis (apenas 'admin'). */
 
@@ -26,6 +27,7 @@ require_once __DIR__ . '/../includes/header.php';
         <a href="admin_produtos.php" class="btn btn-outline-primary btn-sm"><i class="bi bi-box-seam me-1"></i>Gerenciar Produtos</a>
     </div>
 
+    <!-- Grid responsivo: formulário ocupa 4 colunas e tabela ocupa 8 em telas grandes -->
     <div class="row g-4">
         <!-- Formulário: Novo Usuário -->
         <div class="col-lg-4">
@@ -34,6 +36,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <h2 class="h5 fw-bold mb-0"><i class="bi bi-person-plus me-2 text-primary"></i>Novo Usuário</h2>
                 </div>
                 <div class="card-body p-4">
+                    <!-- Campos estilizados pelo Bootstrap com validação -->
                     <form id="form-usuario" action="../actions/usuario_crud.php" method="POST" data-validate="usuario" novalidate>
                         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="acao" value="criar">
@@ -77,12 +80,14 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                     <h2 class="h5 fw-bold mb-0">Usuários Cadastrados</h2>
+                    <!-- Badge exibe a quantidade de usuários cadastrados -->
                     <span class="badge bg-primary rounded-pill"><?= count($usuarios) ?> total</span>
                 </div>
 
                 <?php if (empty($usuarios)): ?>
                     <div class="p-5 text-center text-muted"><i class="bi bi-people fs-1 d-block mb-2"></i>Nenhum usuário encontrado.</div>
                 <?php else: ?>
+                    <!-- Permite rolagem horizontal da tabela em telas menores -->
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
                             <thead class="table-light">
@@ -145,7 +150,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal: Confirmar Exclusão de Usuário -->
+<!-- Modal Bootstrap pede confirmação antes de excluir um usuário -->
 <div class="modal fade" id="modalConfirmarExclusaoUsuario" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
