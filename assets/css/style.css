@@ -1,0 +1,67 @@
+/* Mini-Loja — CSS3 Customizado (complementa o Bootstrap 5) */
+
+/* 1. Variáveis de Cores e Estilo */
+:root {
+    --cor-primaria: #3730a3;
+    --cor-primaria-escura: #1e1b4b;
+    --cor-primaria-clara: #eef2ff;
+    --cor-destaque: #f59e0b;
+    --cor-destaque-hover: #d97706;
+    --cor-fundo: #f8fafc;
+    --cor-texto: #0f172a;
+    --cor-rodape: #0f172a;
+    --borda-raio: 0.85rem;
+}
+body { background-color: var(--cor-fundo); color: var(--cor-texto); }
+
+/* 2. Cores Utilitárias e Sobrescrita de Botões Bootstrap */
+.btn-primary {
+    --bs-btn-bg: var(--cor-primaria);
+    --bs-btn-border-color: var(--cor-primaria);
+    --bs-btn-hover-bg: var(--cor-primaria-escura);
+    --bs-btn-hover-border-color: var(--cor-primaria-escura);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--cor-primaria);
+    --bs-btn-border-color: var(--cor-primaria);
+    --bs-btn-hover-bg: var(--cor-primaria);
+    --bs-btn-hover-border-color: var(--cor-primaria);
+}
+.btn-accent, .bg-accent { background-color: var(--cor-destaque) !important; border-color: var(--cor-destaque); color: var(--cor-primaria-escura) !important; font-weight: 600; }
+.btn-accent:hover { background-color: var(--cor-destaque-hover) !important; border-color: var(--cor-destaque-hover); }
+.text-accent { color: var(--cor-destaque) !important; }
+.text-primary, .product-price { color: var(--cor-primaria) !important; }
+
+/* 3. Navbar e Banner Principal (Hero) */
+.custom-navbar, .hero-banner { background: linear-gradient(135deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%); color: #fff; }
+.custom-navbar { box-shadow: 0 2px 14px rgba(15, 23, 42, 0.18); padding: 0.75rem 0; }
+.brand-icon { width: 2rem; height: 2rem; border-radius: 0.5rem; background-color: var(--cor-destaque); color: var(--cor-primaria-escura); }
+.hero-banner { border-radius: 0 0 1.5rem 1.5rem; margin-top: -1.5rem; }
+.hero-badge { background-color: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.45rem 0.85rem; }
+.hero-subtitle { color: rgba(255, 255, 255, 0.85); }
+.search-box { background-color: rgba(15, 23, 42, 0.42); border: 1px solid rgba(255, 255, 255, 0.15); backdrop-filter: blur(6px); }
+
+/* 4. Cards, Imagens e Efeitos Hover */
+.card { border-radius: var(--borda-raio); }
+.product-card { overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 27, 75, 0.12) !important; }
+.product-img-wrapper, .modal-product-img { background-color: #f1f5f9; aspect-ratio: 16 / 10; object-fit: cover; }
+.product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.product-card:hover .product-img { transform: scale(1.03); }
+
+/* 5. Autenticação, Admin, Carrinho e Rodapé */
+.auth-icon-circle { width: 3.5rem; height: 3.5rem; border-radius: 50%; background-color: var(--cor-primaria-clara); color: var(--cor-primaria); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.admin-thumb, .cart-thumb { width: 56px; height: 42px; object-fit: cover; border: 1px solid #e2e8f0; flex-shrink: 0; }
+.admin-desc-cell { max-width: 240px; }
+.cart-qty-group { width: 122px; }
+.cart-summary-card { position: sticky; top: 5.5rem; }
+.site-footer { background-color: var(--cor-rodape); color: #e2e8f0; border-top: 3px solid var(--cor-primaria); }
+.text-footer-muted { color: #94a3b8; }
+.footer-link { color: #cbd5e1; text-decoration: none; }
+.footer-link:hover { color: var(--cor-destaque); }
+
+/* 6. Responsividade para Celulares */
+@media (max-width: 767.98px) {
+    .hero-banner { border-radius: 0; }
+    .admin-desc-cell { max-width: 150px; }
+}

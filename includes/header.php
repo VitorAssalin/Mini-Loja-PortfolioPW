@@ -1,0 +1,79 @@
+<?php
+/** Cabeçalho HTML5 compartilhado e Navbar responsiva com Bootstrap 5. */
+
+require_once __DIR__ . '/helpers.php';
+iniciarSessao();
+
+$base        = basePath();
+$cssVer      = @filemtime(__DIR__ . '/../assets/css/style.css') ?: '1';
+$iconVer     = @filemtime(__DIR__ . '/../assets/img/icon.png') ?: '1';
+$pageTitle   = $pageTitle ?? 'Mini-Loja';
+$activePage  = $activePage ?? '';
+$estaLogado  = !empty($_SESSION['usuario_id']);
+$ehAdmin     = $estaLogado && (($_SESSION['usuario_perfil'] ?? '') === 'admin');
+$nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
+$flash       = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= e($pageTitle) ?> | Mini-Loja</title>
+    <link rel="icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
+    <link rel="shortcut icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
+    <!-- Bootstrap 5 + Ícones -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- CSS customizado -->
+    <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css?v=<?= e($cssVer) ?>">
+</head>
+<body class="d-flex flex-column min-vh-100" data-base-path="<?= e($base) ?>" data-csrf-token="<?= e($_SESSION['csrf_token']) ?>">
+
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="<?= e($base) ?>index.php">
+                <span class="brand-icon d-inline-flex align-items-center justify-content-center"><i class="bi bi-bag-check-fill"></i></span>
+                Mini-Loja
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link <?= $activePage === 'vitrine' ? 'active' : '' ?>" href="<?= e($base) ?>index.php"><i class="bi bi-grid-fill me-1"></i>Vitrine</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $activePage === 'carrinho' ? 'active' : '' ?>" href="<?= e($base) ?>views/carrinho.php"><i class="bi bi-cart3 me-1"></i>Carrinho <span id="cart-badge" class="badge rounded-pill bg-accent ms-1">0</span></a></li>
+                </ul>
+
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <?php if ($estaLogado): ?>
+                        <?php if ($ehAdmin): ?>
+                            <li class="nav-item"><a class="nav-link <?= $activePage === 'admin' ? 'active' : '' ?>" href="<?= e($base) ?>views/admin_produtos.php"><i class="bi bi-box-seam me-1"></i>Gerenciar Produtos</a></li>
+                            <li class="nav-item"><a class="nav-link <?= $activePage === 'admin_usuarios' ? 'active' : '' ?>" href="<?= e($base) ?>views/admin_usuarios.php"><i class="bi bi-people me-1"></i>Gerenciar Usuários</a></li>
+                        <?php endif; ?>
+                        <li class="nav-item"><span class="navbar-text text-light px-lg-2 d-block"><i class="bi bi-person-circle me-1"></i>Olá, <strong><?= e($nomeUsuario) ?></strong></span></li>
+                        <li class="nav-item"><a class="btn btn-outline-light btn-sm" href="<?= e($base) ?>actions/logout.php"><i class="bi bi-box-arrow-right me-1"></i>Sair</a></li>
+                    <?php else: ?>
+                        <li class="nav-item"><a class="nav-link <?= $activePage === 'login' ? 'active' : '' ?>" href="<?= e($base) ?>views/login.php"><i class="bi bi-box-arrow-in-right me-1"></i>Entrar</a></li>
+                        <li class="nav-item"><a class="btn btn-accent btn-sm <?= $activePage === 'cadastro' ? 'active' : '' ?>" href="<?= e($base) ?>views/cadastro.php"><i class="bi bi-person-plus-fill me-1"></i>Cadastrar</a></li>
+                    <?php endif; ?>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-grow-1 py-4">
+    <?php if ($flash):
+        $tipo = in_array($flash['type'] ?? '', ['success', 'danger', 'warning', 'info'], true) ? $flash['type'] : 'info';
+    ?>
+        <div class="container mb-3">
+            <div class="alert alert-<?= e($tipo) ?> alert-dismissible fade show shadow-sm" role="alert">
+                <?= e($flash['message'] ?? '') ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+        </div>
+    <?php endif; ?>

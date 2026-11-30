@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Headset Studio Surround 7.1">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" fill="url(#bg3)"/>
+  <circle cx="320" cy="210" r="145" fill="#a855f7" opacity="0.16"/>
+  <path d="M190 220 C190 115, 450 115, 450 220" fill="none" stroke="#e2e8f0" stroke-width="18" stroke-linecap="round"/>
+  <rect x="155" y="195" width="52" height="105" rx="24" fill="#0f172a" stroke="#c084fc" stroke-width="4"/>
+  <rect x="433" y="195" width="52" height="105" rx="24" fill="#0f172a" stroke="#c084fc" stroke-width="4"/>
+  <path d="M180 285 Q180 345 270 345" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="276" cy="345" r="10" fill="#c084fc"/>
+</svg>
