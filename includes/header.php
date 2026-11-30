@@ -1,3 +1,4 @@
+
 <?php
 /** Cabeçalho HTML5 compartilhado e Navbar responsiva com Bootstrap 5. */
 
@@ -23,25 +24,31 @@ unset($_SESSION['flash']);
     <title><?= e($pageTitle) ?> | Mini-Loja</title>
     <link rel="icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
     <link rel="shortcut icon" type="image/png" href="<?= e($base) ?>assets/img/icon.png?v=<?= e($iconVer) ?>">
-    <!-- Bootstrap 5 + Ícones -->
+
+    <!-- Bootstrap 5 e Bootstrap Icons carregados por CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- CSS customizado -->
+
+    <!-- CSS personalizado do projeto -->
     <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css?v=<?= e($cssVer) ?>">
 </head>
 <body class="d-flex flex-column min-vh-100" data-base-path="<?= e($base) ?>" data-csrf-token="<?= e($_SESSION['csrf_token']) ?>">
 
 <header class="sticky-top">
+    <!-- Navbar responsiva: expande em telas grandes -->
     <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="<?= e($base) ?>index.php">
                 <span class="brand-icon d-inline-flex align-items-center justify-content-center"><i class="bi bi-bag-check-fill"></i></span>
                 Mini-Loja
             </a>
+
+            <!-- Botão hambúrguer que abre o menu em telas menores -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
+            <!-- Área do menu que será expandida ou recolhida -->
             <div class="collapse navbar-collapse" id="navbarPrincipal">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'vitrine' ? 'active' : '' ?>" href="<?= e($base) ?>index.php"><i class="bi bi-grid-fill me-1"></i>Vitrine</a></li>
@@ -71,6 +78,7 @@ unset($_SESSION['flash']);
         $tipo = in_array($flash['type'] ?? '', ['success', 'danger', 'warning', 'info'], true) ? $flash['type'] : 'info';
     ?>
         <div class="container mb-3">
+            <!-- Alert Bootstrap para mensagens de sucesso, erro ou aviso -->
             <div class="alert alert-<?= e($tipo) ?> alert-dismissible fade show shadow-sm" role="alert">
                 <?= e($flash['message'] ?? '') ?>
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
