@@ -4,6 +4,7 @@
 require_once __DIR__ . '/../includes/helpers.php';
 iniciarSessao();
 
+// Evita reexibir o formulário de cadastro para quem já está autenticado, redirecionando conforme o perfil.
 if (!empty($_SESSION['usuario_id'])) {
     redirecionar(($_SESSION['usuario_perfil'] ?? '') === 'admin' ? 'admin_produtos.php' : '../index.php');
 }

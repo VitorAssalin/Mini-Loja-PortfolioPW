@@ -1,5 +1,9 @@
 <?php
-/** Cabeçalho HTML5 compartilhado e Navbar responsiva com Bootstrap 5. */
+/**
+ * Cabeçalho HTML5 compartilhado e Navbar responsiva com Bootstrap 5.
+ * Responsável por ler o estado da sessão, controlar os links visíveis conforme
+ * o perfil do usuário e consumir a mensagem flash única gravada em $_SESSION.
+ */
 
 require_once __DIR__ . '/helpers.php';
 iniciarSessao();
@@ -9,9 +13,11 @@ $cssVer      = @filemtime(__DIR__ . '/../assets/css/style.css') ?: '1';
 $iconVer     = @filemtime(__DIR__ . '/../assets/img/icon.png') ?: '1';
 $pageTitle   = $pageTitle ?? 'Mini-Loja';
 $activePage  = $activePage ?? '';
+// Verifica autenticação e perfil na sessão do servidor para montar a navbar dinâmica.
 $estaLogado  = !empty($_SESSION['usuario_id']);
 $ehAdmin     = $estaLogado && (($_SESSION['usuario_perfil'] ?? '') === 'admin');
 $nomeUsuario = $_SESSION['usuario_nome'] ?? 'Usuário';
+// Lê e remove imediatamente a mensagem flash da sessão para exibi-la apenas uma vez.
 $flash       = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 ?>
@@ -63,8 +69,9 @@ unset($_SESSION['flash']);
 
                 <!-- Menu de conta à direita (muda conforme login e perfil admin) -->
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <?php // Renderização condicional do menu conforme autenticação e $_SESSION['usuario_perfil']; saídas escapadas com e() (htmlspecialchars) contra XSS. ?>
                     <?php if ($estaLogado): ?>
-                        <?php if ($ehAdmin): ?>
+                        <?php if ($ehAdmin): // Links administrativos exibidos exclusivamente para o perfil 'admin' ?>
                             <li class="nav-item"><a class="nav-link <?= $activePage === 'admin' ? 'active' : '' ?>" href="<?= e($base) ?>views/admin_produtos.php"><i class="bi bi-box-seam me-1"></i>Gerenciar Produtos</a></li>
                             <li class="nav-item"><a class="nav-link <?= $activePage === 'admin_usuarios' ? 'active' : '' ?>" href="<?= e($base) ?>views/admin_usuarios.php"><i class="bi bi-people me-1"></i>Gerenciar Usuários</a></li>
                         <?php endif; ?>
@@ -84,6 +91,7 @@ unset($_SESSION['flash']);
 <main class="flex-grow-1 py-4">
     <!-- Alerta temporário (flash message) vindo da sessão PHP -->
     <?php if ($flash):
+        // Restringe a classe Bootstrap a uma whitelist segura e escapa a mensagem com htmlspecialchars() via e().
         $tipo = in_array($flash['type'] ?? '', ['success', 'danger', 'warning', 'info'], true) ? $flash['type'] : 'info';
     ?>
         <div class="container mb-3">

@@ -1,9 +1,11 @@
 <?php
 /** Painel Administrativo — CRUD de Produtos (apenas 'admin'). */
 
+// Barreira de acesso no servidor: impede que visitantes ou clientes carreguem o painel.
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../config/conexao.php';
 
+// Modo edição via GET (?editar=id): busca segura com Prepared Statement para preencher o formulário.
 $produtoEdicao = null;
 $editarId = filter_input(INPUT_GET, 'editar', FILTER_VALIDATE_INT);
 if ($editarId && $editarId > 0) {
@@ -13,6 +15,7 @@ if ($editarId && $editarId > 0) {
 }
 
 try {
+    // Consulta SELECT que alimenta a tabela administrativa de produtos.
     $produtos = $pdo->query('SELECT * FROM produtos ORDER BY id DESC')->fetchAll();
 } catch (PDOException $e) {
     error_log('Erro ao listar produtos: ' . $e->getMessage());
@@ -121,6 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </thead>
                             <tbody>
                                 <?php foreach ($produtos as $p):
+                                    // Formata imagem e preço; dados textuais exibidos na tabela são sanitizados com e() (htmlspecialchars) contra XSS.
                                     $imgRaw  = trim($p['imagem_url'] ?: 'assets/img/placeholder.svg');
                                     $imgSrc  = preg_match('#^https?://#i', $imgRaw) ? $imgRaw : '../' . ltrim($imgRaw, '/');
                                     $precoBR = number_format((float) $p['preco'], 2, ',', '.');

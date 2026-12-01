@@ -1,16 +1,19 @@
 <?php
 /** Painel Administrativo — Gestão de Usuários e Perfis (apenas 'admin'). */
 
+// Exige sessão autenticada com perfil 'admin' antes de consultar ou exibir contas do sistema.
 require_once __DIR__ . '/../includes/auth_guard.php';
 require_once __DIR__ . '/../config/conexao.php';
 
 try {
+    // Consulta SELECT explícita (sem trazer o hash 'senha') para alimentar a tabela de usuários.
     $usuarios = $pdo->query('SELECT id, nome, email, perfil, criado_em FROM usuarios ORDER BY id DESC')->fetchAll();
 } catch (PDOException $e) {
     error_log('Erro ao listar usuários: ' . $e->getMessage());
     $usuarios = [];
 }
 
+// Identifica o administrador logado para sinalizar sua linha e desabilitar ações sobre a própria conta.
 $adminAtualId = (int) $_SESSION['usuario_id'];
 $pageTitle    = 'Gerenciar Usuários';
 $activePage   = 'admin_usuarios';
@@ -105,6 +108,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </thead>
                             <tbody>
                                 <?php foreach ($usuarios as $u):
+                                    // Calcula flags de perfil/autoproteção; nome, e-mail e data são escapados com e() (htmlspecialchars) contra XSS.
                                     $uid       = (int) $u['id'];
                                     $ehProprio = $uid === $adminAtualId;
                                     $ehAdmin   = $u['perfil'] === 'admin';

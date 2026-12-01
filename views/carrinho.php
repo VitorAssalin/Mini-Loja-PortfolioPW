@@ -1,5 +1,9 @@
 <?php
-/** Carrinho de Compras Dinâmico (gerenciado em JavaScript com localStorage). */
+/**
+ * Carrinho de Compras Dinâmico (gerenciado em JavaScript com localStorage).
+ * No PHP, apenas define os metadados da página e carrega o cabeçalho compartilhado
+ * (que inicializa a sessão e injeta o token CSRF usado pelo Fetch na finalização).
+ */
 
 $pageTitle  = 'Carrinho de Compras';
 $activePage = 'carrinho';

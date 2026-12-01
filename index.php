@@ -8,11 +8,13 @@ $busca = trim($_GET['busca'] ?? '');
 
 try {
     if ($busca !== '') {
+        // Consulta filtrada por palavra-chave via Prepared Statement, evitando SQL Injection no parâmetro GET.
         $stmt = $pdo->prepare('SELECT * FROM produtos WHERE nome LIKE ? OR descricao LIKE ? ORDER BY id DESC');
         $termo = '%' . $busca . '%';
         $stmt->execute([$termo, $termo]);
         $produtos = $stmt->fetchAll();
     } else {
+        // Consulta SELECT pública que alimenta os cards da vitrine ordenados do mais recente ao mais antigo.
         $produtos = $pdo->query('SELECT * FROM produtos ORDER BY id DESC')->fetchAll();
     }
 } catch (PDOException $e) {
@@ -77,6 +79,7 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Grade responsiva de cards de produtos -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <?php foreach ($produtos as $p):
+                // Prepara dados de exibição; textos vindos do banco passam por e() (htmlspecialchars) contra XSS.
                 $estoque = (int) $p['estoque'];
                 $imagem  = trim($p['imagem_url'] ?: 'assets/img/placeholder.svg');
                 $resumo  = mb_strlen($p['descricao']) > 105 ? mb_substr($p['descricao'], 0, 102) . '...' : $p['descricao'];

@@ -4,6 +4,7 @@
 require_once __DIR__ . '/../includes/helpers.php';
 iniciarSessao();
 
+// Se já houver sessão ativa, encaminha diretamente para a área correspondente ao perfil armazenado.
 if (!empty($_SESSION['usuario_id'])) {
     redirecionar(($_SESSION['usuario_perfil'] ?? '') === 'admin' ? 'admin_produtos.php' : '../index.php');
 }

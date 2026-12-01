@@ -1,5 +1,9 @@
 <?php
-/** Finalização de compra (POST JSON) com baixa transacional de estoque. */
+/**
+ * Endpoint de Finalização de Compra (POST JSON).
+ * Valida o carrinho no servidor e executa a baixa de estoque dentro de uma
+ * transação SQL atômica, impedindo compras acima do saldo real disponível.
+ */
 
 require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../config/conexao.php';
@@ -13,6 +17,7 @@ function responderCheckoutJson(array $dados, int $status = 200): never
     exit;
 }
 
+// Exige método HTTP POST, ação explícita e token CSRF válido no corpo JSON.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') responderCheckoutJson(['sucesso' => false, 'erro' => 'Método não permitido.'], 405);
 
 $json = json_decode(file_get_contents('php://input') ?: '', true) ?? [];
@@ -22,7 +27,8 @@ if (!csrfValido($json['csrf_token'] ?? '')) responderCheckoutJson(['sucesso' => 
 $itens = $json['itens'] ?? [];
 if (!is_array($itens) || !$itens) responderCheckoutJson(['sucesso' => false, 'erro' => 'O carrinho está vazio.'], 400);
 
-// Agrupa quantidades por ID e ordena para evitar deadlocks
+// Sanitiza IDs e quantidades vindos do localStorage, consolida itens repetidos
+// e ordena os IDs (ksort) para evitar deadlocks em compras simultâneas no MySQL.
 $pedido = [];
 foreach ($itens as $item) {
     $id  = filter_var($item['id'] ?? null, FILTER_VALIDATE_INT);
@@ -33,8 +39,12 @@ foreach ($itens as $item) {
 ksort($pedido);
 
 try {
+    // Inicia transação ACID: garante que ou todos os itens tenham estoque descontado,
+    // ou nenhuma alteração parcial seja gravada caso falte estoque em algum produto.
     $pdo->beginTransaction();
+    // FOR UPDATE bloqueia as linhas consultadas até o commit/rollback, evitando condição de corrida (race condition).
     $stmtSelect = $pdo->prepare('SELECT nome, estoque FROM produtos WHERE id = ? FOR UPDATE');
+    // A cláusula "AND estoque >= ?" atua como dupla trava atômica contra estoque negativo.
     $stmtUpdate = $pdo->prepare('UPDATE produtos SET estoque = estoque - ? WHERE id = ? AND estoque >= ?');
 
     foreach ($pedido as $id => $qtd) {
