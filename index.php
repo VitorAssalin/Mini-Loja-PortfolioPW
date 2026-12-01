@@ -25,10 +25,11 @@ $activePage = 'vitrine';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<!-- Banner Principal + Busca -->
+<!-- Banner Principal (Hero) + Caixa de Busca -->
 <section class="hero-banner py-5 mb-5">
     <div class="container">
         <div class="row align-items-center gy-4">
+            <!-- Chamada principal e botões de atalho -->
             <div class="col-lg-7">
                 <span class="badge hero-badge mb-3"><i class="bi bi-lightning-charge-fill me-1"></i>Tecnologia &amp; Setup</span>
                 <h1 class="display-5 fw-bold mb-3">Equipamentos essenciais para o seu <span class="text-accent">workspace</span></h1>
@@ -38,6 +39,8 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="views/carrinho.php" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-cart3 me-2"></i>Ir para o Carrinho</a>
                 </div>
             </div>
+
+            <!-- Formulário de busca por texto (envia via GET para a própria index.php) -->
             <div class="col-lg-5">
                 <form action="index.php" method="GET" class="search-box p-4 rounded-4 shadow-lg" role="search">
                     <label for="campo-busca" class="form-label fw-semibold text-white mb-2"><i class="bi bi-search me-1"></i>Encontre o que você procura</label>
@@ -54,14 +57,16 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </section>
 
-<!-- Catálogo de Produtos -->
+<!-- Seção do Catálogo de Produtos -->
 <section id="catalogo" class="container pb-4">
+    <!-- Título da seção e contador de resultados -->
     <div class="mb-4">
         <h2 class="h3 fw-bold mb-1"><?= $busca !== '' ? 'Resultados para "' . e($busca) . '"' : 'Catálogo de Produtos' ?></h2>
         <p class="text-muted small mb-0"><?= count($produtos) ?> <?= count($produtos) === 1 ? 'produto disponível' : 'produtos encontrados' ?></p>
     </div>
 
     <?php if (empty($produtos)): ?>
+        <!-- Estado vazio (quando não há produtos ou a busca não retorna nada) -->
         <div class="card border-0 shadow-sm p-5 text-center">
             <i class="bi bi-inbox text-muted fs-1 mb-3"></i>
             <h3 class="h5 fw-semibold">Nenhum produto encontrado</h3>
@@ -69,6 +74,7 @@ require_once __DIR__ . '/includes/header.php';
             <?php if ($busca !== ''): ?><div><a href="index.php" class="btn btn-primary">Ver todos os produtos</a></div><?php endif; ?>
         </div>
     <?php else: ?>
+        <!-- Grade responsiva de cards de produtos -->
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <?php foreach ($produtos as $p):
                 $estoque = (int) $p['estoque'];
@@ -76,18 +82,23 @@ require_once __DIR__ . '/includes/header.php';
                 $resumo  = mb_strlen($p['descricao']) > 105 ? mb_substr($p['descricao'], 0, 102) . '...' : $p['descricao'];
             ?>
                 <div class="col">
+                    <!-- Card individual do produto -->
                     <article class="card product-card h-100 border-0 shadow-sm">
+                        <!-- Imagem com fallback automático (onerror troca para placeholder se a URL quebrar) e selo de estoque -->
                         <div class="product-img-wrapper position-relative overflow-hidden">
                             <img src="<?= e($imagem) ?>" class="card-img-top product-img" alt="<?= e($p['nome']) ?>" onerror="this.onerror=null;this.src='assets/img/placeholder.svg';">
                             <span class="badge position-absolute top-0 end-0 m-3 <?= $estoque > 0 ? 'bg-success' : 'bg-secondary' ?>">
                                 <?= $estoque > 0 ? "Estoque: {$estoque}" : 'Esgotado' ?>
                             </span>
                         </div>
+
+                        <!-- Nome, resumo, preço e botões de ação -->
                         <div class="card-body d-flex flex-column">
                             <h3 class="card-title h5 fw-bold mb-2"><?= e($p['nome']) ?></h3>
                             <p class="card-text text-muted small flex-grow-1"><?= e($resumo) ?></p>
                             <div class="pt-3 border-top mt-2">
                                 <div class="product-price fw-bold fs-5 mb-3"><?= formatarMoeda((float) $p['preco']) ?></div>
+                                <!-- Atributos data-* passam os dados do produto para o script.js abrir o modal ou adicionar ao carrinho -->
                                 <div class="d-flex gap-2">
                                     <button type="button" class="btn btn-outline-primary flex-fill btn-detalhes-produto"
                                         data-bs-toggle="modal" data-bs-target="#modalDetalhesProduto"
@@ -110,7 +121,7 @@ require_once __DIR__ . '/includes/header.php';
     <?php endif; ?>
 </section>
 
-<!-- Modal de Detalhes do Produto -->
+<!-- Modal de Detalhes do Produto (os campos com id="modal-produto-*" são preenchidos dinamicamente pelo script.js) -->
 <div class="modal fade" id="modalDetalhesProduto" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg">

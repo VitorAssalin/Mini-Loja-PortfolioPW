@@ -18,6 +18,7 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="container py-2">
+    <!-- Cabeçalho do painel + atalho para gestão de produtos -->
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 fw-bold mb-1"><i class="bi bi-people me-2 text-primary"></i>Gerenciamento de Usuários</h1>
@@ -27,7 +28,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 
     <div class="row g-4">
-        <!-- Formulário: Novo Usuário -->
+        <!-- Formulário de cadastro de novo usuário pelo administrador -->
         <div class="col-lg-4">
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3">
@@ -35,9 +36,11 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div class="card-body p-4">
                     <form id="form-usuario" action="../actions/usuario_crud.php" method="POST" data-validate="usuario" novalidate>
+                        <!-- Token CSRF e ação oculta -->
                         <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                         <input type="hidden" name="acao" value="criar">
 
+                        <!-- Nome e E-mail -->
                         <div class="mb-3">
                             <label for="usuario-nome" class="form-label fw-semibold">Nome Completo</label>
                             <input type="text" class="form-control" id="usuario-nome" name="nome" maxlength="100" placeholder="Ex: João Silva" required>
@@ -48,6 +51,8 @@ require_once __DIR__ . '/../includes/header.php';
                             <input type="email" class="form-control" id="usuario-email" name="email" maxlength="100" placeholder="joao@email.com" required>
                             <div class="invalid-feedback">Informe um e-mail válido.</div>
                         </div>
+
+                        <!-- Seleção de perfil (cliente ou admin) -->
                         <div class="mb-3">
                             <label for="usuario-perfil" class="form-label fw-semibold">Perfil de Acesso</label>
                             <select class="form-select" id="usuario-perfil" name="perfil" required>
@@ -56,6 +61,8 @@ require_once __DIR__ . '/../includes/header.php';
                             </select>
                             <div class="invalid-feedback">Selecione um perfil válido.</div>
                         </div>
+
+                        <!-- Senha e Confirmação -->
                         <div class="mb-3">
                             <label for="usuario-senha" class="form-label fw-semibold">Senha</label>
                             <input type="password" class="form-control" id="usuario-senha" name="senha" minlength="6" placeholder="Mínimo 6 caracteres" required>
@@ -66,13 +73,14 @@ require_once __DIR__ . '/../includes/header.php';
                             <input type="password" class="form-control" id="usuario-confirmar-senha" name="confirmar_senha" minlength="6" placeholder="Repita a senha" required>
                             <div class="invalid-feedback">As senhas não conferem.</div>
                         </div>
+
                         <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check-lg me-1"></i>Cadastrar Usuário</button>
                     </form>
                 </div>
             </div>
         </div>
 
-        <!-- Tabela: Usuários Cadastrados -->
+        <!-- Tabela de usuários cadastrados -->
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -116,6 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         </td>
                                         <td class="small text-muted text-nowrap"><?= e($criadoEm) ?></td>
                                         <td class="text-end pe-3 text-nowrap">
+                                            <!-- Formulário inline na própria célula para promover/rebaixar perfil (bloqueado para a própria conta logada) -->
                                             <form action="../actions/usuario_crud.php" method="POST" class="d-inline">
                                                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                                                 <input type="hidden" name="acao" value="alterar_perfil">
@@ -127,6 +136,8 @@ require_once __DIR__ . '/../includes/header.php';
                                                     <span class="d-none d-xl-inline ms-1"><?= $ehAdmin ? 'Rebaixar a Cliente' : 'Promover a Admin' ?></span>
                                                 </button>
                                             </form>
+
+                                            <!-- Botão que abre o modal de exclusão passando os dados via data-* (bloqueado para a própria conta) -->
                                             <button type="button" class="btn btn-sm btn-outline-danger"
                                                 data-bs-toggle="modal" data-bs-target="#modalConfirmarExclusaoUsuario"
                                                 data-id="<?= $uid ?>" data-nome="<?= e($u['nome']) ?>" data-email="<?= e($u['email']) ?>"
@@ -145,7 +156,7 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
-<!-- Modal: Confirmar Exclusão de Usuário -->
+<!-- Modal de confirmação de exclusão de usuário (preenchido pelo script.js via data-*) -->
 <div class="modal fade" id="modalConfirmarExclusaoUsuario" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
